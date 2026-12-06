@@ -17,6 +17,8 @@ Python 3.11, Streamlit, GeoPandas, PyProj, Folium, Pandas, Conda.
 ## Live Demo
 👉 [Try the app here](https://bristol-climate-priority.streamlit.app)
 
+![App Screenshot](screenshot.png)
+
 ## How to Run
 1. Clone the repo.
 2. Create environment: `conda create -n geo_env python=3.11`, `conda activate geo_env`, `conda install -c conda-forge geopandas streamlit folium pandas pyproj -y`.
