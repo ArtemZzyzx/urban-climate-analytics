@@ -35,5 +35,13 @@ All indicators are min-max normalised across Bristol's 57 MSOAs.
 ## Status
 Phase 1 MVP complete: working map, ranked list, justification tab. Next: Grant module (Tree Fund / LNRS matching).
 
+## Validation
+The model's top-ranked area is **Bristol 056 (Barton Hill / Lawrence Hill)**. This aligns with Bristol City Council's own assessments identifying this area as highly vulnerable to heat and socio-economic deprivation. The priority score combines Met Office LACS climate projections (2°C warming scenario) with ONS Census 2021 vulnerability indicators.
+
+## Roadmap
+- **Phase 1 (Done)**: MVP — MSOA-level climate priority ranking, interactive map, justification tab.
+- **Phase 2 (In Progress)**: Grant module (£79M Tree Fund / LNRS matching), automated data refresh (cron), modular loaders.
+- **Phase 3 (Planned)**: Orchestration (Dagster/Prefect), PostGIS storage, FastAPI `/api/v1/priority`, ML risk forecasting, Docker.
+
 ## Data Sources
 Met Office LACS, ONS Census 2021, OpenStreetMap.
