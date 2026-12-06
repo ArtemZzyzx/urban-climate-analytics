@@ -29,7 +29,7 @@ Pages
 
 Data
 ----
-Read from ``data/`` through the project loaders (no raw data is committed):
+Read from ``app_data/`` through the project loaders (committed runtime inputs):
 
 * ``summer_days_uk.csv``, ``tropical_nights_uk.csv`` -> ``lacs_loader.load_lacs``
 * ``ons_age_msoa.csv`` -> ``ons_loader.load_ons_age``
@@ -42,7 +42,7 @@ North Somerset and South Gloucestershire -- see AGENTS.md.
 
 Map boundaries
 --------------
-Page 2 needs MSOA polygons. Put a GeoJSON at ``data/msoa_boundaries.geojson``
+Page 2 needs MSOA polygons. Put a GeoJSON at ``app_data/msoa_boundaries_4326.geojson``
 whose features carry an MSOA code property (``MSOA21CD``, ``CODE``, ...) or an
 MSOA name property (``MSOA21NM``, ``NAME``, ...) for Bristol's MSOAs; the common
 spellings are detected automatically and features outside Bristol are ignored, so
@@ -72,8 +72,9 @@ from lacs_loader import load_lacs
 from ons_loader import load_ons_age, load_ons_health
 from prioritisation import compute_priority, msoa_codes_by_name
 
-#: Raw data directory (files are git-ignored; see AGENTS.md).
-DATA_DIR: Final[Path] = Path(__file__).resolve().parent / "data"
+#: Runtime data directory: committed small inputs for the deployed app (raw
+#: downloads stay in ``data/`` and are git-ignored; see AGENTS.md).
+DATA_DIR: Final[Path] = Path(__file__).resolve().parent / "app_data"
 SUMMER_DAYS_CSV: Final[Path] = DATA_DIR / "summer_days_uk.csv"
 TROPICAL_NIGHTS_CSV: Final[Path] = DATA_DIR / "tropical_nights_uk.csv"
 ONS_AGE_CSV: Final[Path] = DATA_DIR / "ons_age_msoa.csv"
@@ -538,7 +539,7 @@ def render_map(ranking: pd.DataFrame) -> None:
 
     if boundaries is None:
         st.warning(
-            f"No MSOA boundaries found at `data/{BOUNDARIES_PATH.name}`. This page needs "
+            f"No MSOA boundaries found at `{DATA_DIR.name}/{BOUNDARIES_PATH.name}`. This page needs "
             "MSOAs as polygons: add a GeoJSON whose features carry an MSOA code property "
             "(`MSOA21CD`, `CODE`, ...) or a name property (`MSOA21NM`, `NAME`, ...). "
             "National coverage is fine -- features outside Bristol are ignored."
@@ -556,7 +557,7 @@ def render_map(ranking: pd.DataFrame) -> None:
     # ``_repr_html_`` embeds the standalone folium map without streamlit-folium,
     # which the project's dependency rules do not allow.
     components.html(priority_map._repr_html_(), height=MAP_HEIGHT_PX, scrolling=False)
-    st.caption(f"Boundaries: `data/{BOUNDARIES_PATH.name}`.")
+    st.caption(f"Boundaries: `{DATA_DIR.name}/{BOUNDARIES_PATH.name}`.")
 
 
 def render_justification(ranking: pd.DataFrame) -> None:

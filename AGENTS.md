@@ -34,7 +34,9 @@ A self-serve Streamlit software product for UK local councils (starting with Bri
 Phase 3 (months 7–9): Dagster/Prefect, PostgreSQL+PostGIS, FastAPI, scikit-learn, Docker. Also in Phase 3: LSOA-level ONS data as a refinement, aggregated **up** to MSOA via the ONS LSOA (2021) → MSOA (2021) Best Fit Lookup (never disaggregated MSOA → LSOA). This is documented as future work only.
 
 ## Rules for the agent
-- Do not commit raw data files in data/ to git (they are in .gitignore).
+- Do not commit raw data files in `data/` to git (they are in .gitignore).
+  Runtime inputs for the deployed app live in `app_data/` (small, derived CSVs +
+  reprojected GeoJSON); `app_data/` IS committed. Raw downloads stay in `data/`.
 - Do not add dependencies beyond pandas, geopandas, streamlit, folium/pydeck, pdfplumber without asking.
 - When a task involves a methodological decision (how to weight indices, how to join layers), ask the user first — do not guess.
 
