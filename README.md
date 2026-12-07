@@ -40,7 +40,7 @@ The model's top-ranked area is **Bristol 056 (Barton Hill / Lawrence Hill)**. Th
 
 ## Roadmap
 - **Phase 1 (Done)**: MVP — MSOA-level climate priority ranking, interactive map, justification tab.
-- **Phase 2 (In Progress)**: Grant module (£79M Tree Fund / LNRS matching), automated data refresh (cron), modular loaders.
+- **Phase 2 (In Progress)**: Grant module (£79M Tree Fund / LNRS matching), automated data refresh (cron), modular loaders. *Engineering upgrades:* refactor code into `src/` package, add GitHub Actions CI (pytest), add error handling in Streamlit UI.
 - **Phase 3 (Planned)**: Orchestration (Dagster/Prefect), PostGIS storage, FastAPI `/api/v1/priority`, ML risk forecasting, Docker.
 
 ## Data Sources

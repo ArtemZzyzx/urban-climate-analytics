@@ -33,6 +33,13 @@ A self-serve Streamlit software product for UK local councils (starting with Bri
 ## Roadmap (NOT to be implemented in Phase 1)
 Phase 3 (months 7–9): Dagster/Prefect, PostgreSQL+PostGIS, FastAPI, scikit-learn, Docker. Also in Phase 3: LSOA-level ONS data as a refinement, aggregated **up** to MSOA via the ONS LSOA (2021) → MSOA (2021) Best Fit Lookup (never disaggregated MSOA → LSOA). This is documented as future work only.
 
+## Phase 2 Engineering Requirements
+For Phase 2, when adding new features (e.g., Grant Module), the codebase must be upgraded:
+- **Refactor:** Move all `.py` logic files into a `src/` folder (create `src/__init__.py`). Keep `app.py` in the root as a thin entrypoint that imports from `src`.
+- **Tests:** Move all `test_*.py` files into a `tests/` folder. 
+- **CI:** Create `.github/workflows/ci.yml` to run `pytest` on every push to `main`.
+- **Error Handling:** Wrap file reads in `app.py` with `st.error()` so the app shows a user-friendly message if `app_data/` is missing, instead of crashing with a traceback.
+
 ## Rules for the agent
 - Do not commit raw data files in `data/` to git (they are in .gitignore).
   Runtime inputs for the deployed app live in `app_data/` (small, derived CSVs +
