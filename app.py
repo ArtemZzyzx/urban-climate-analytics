@@ -68,9 +68,9 @@ import streamlit as st
 import streamlit.components.v1 as components
 from branca.colormap import LinearColormap
 
-from lacs_loader import load_lacs
-from ons_loader import load_ons_age, load_ons_health
-from prioritisation import compute_priority, msoa_codes_by_name
+from src.lacs_loader import load_lacs
+from src.ons_loader import load_ons_age, load_ons_health
+from src.prioritisation import compute_priority, msoa_codes_by_name
 
 #: Runtime data directory: committed small inputs for the deployed app (raw
 #: downloads stay in ``data/`` and are git-ignored; see AGENTS.md).

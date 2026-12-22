@@ -11,9 +11,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from lacs_loader import load_lacs
-from ons_loader import load_ons_age, load_ons_health
-from prioritisation import (
+from src.lacs_loader import load_lacs
+from src.ons_loader import load_ons_age, load_ons_health
+from src.prioritisation import (
     ALPHA,
     BRISTOL_NAME_PREFIX,
     DEFAULT_CITY_CODE_PREFIX,
@@ -23,7 +23,7 @@ from prioritisation import (
     msoa_codes_by_name,
 )
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
+DATA_DIR = Path(__file__).resolve().parent.parent / "app_data"
 
 #: Bristol has 57 MSOAs (Bristol 001 ... Bristol 057) in the 2021 MSOA release.
 EXPECTED_BRISTOL_MSOAS = 57

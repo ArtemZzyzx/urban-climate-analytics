@@ -12,9 +12,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from lacs_loader import _detect_measure_prefix, load_lacs
+from src.lacs_loader import _detect_measure_prefix, load_lacs
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
+DATA_DIR = Path(__file__).resolve().parent.parent / "app_data"
 SUMMER_CSV = DATA_DIR / "summer_days_uk.csv"
 TROPICAL_CSV = DATA_DIR / "tropical_nights_uk.csv"
 

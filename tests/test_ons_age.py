@@ -10,9 +10,9 @@ from __future__ import annotations
 import tempfile
 from pathlib import Path
 
-from ons_loader import load_ons_age
+from src.ons_loader import load_ons_age
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
+DATA_DIR = Path(__file__).resolve().parent.parent / "app_data"
 ONS_AGE_CSV = DATA_DIR / "ons_age_msoa.csv"
 
 #: Expected cleaned columns for data/ons_age_msoa.csv (6 kept raw fields + pct_65_plus).
